@@ -8,7 +8,7 @@ from copy import deepcopy
 from collections.abc import Mapping
 
 from motor_inferencia import diagnosticar
-from normalizar import extraer_hechos
+from normalizar import analizar_observaciones, extraer_hechos
 
 
 class GestorSesion:
@@ -40,6 +40,7 @@ class GestorSesion:
 
         entrada_turno = dict(entrada)
         hechos_texto = extraer_hechos(texto_libre)
+        observaciones_analizadas = analizar_observaciones(texto_libre)
 
         # La entrada estructurada tiene prioridad sobre hechos detectados en
         # el mismo turno, igual que en motor_inferencia.diagnosticar.
@@ -61,6 +62,7 @@ class GestorSesion:
             "entrada": deepcopy(entrada_turno),
             "texto": texto_libre,
             "hechos": deepcopy(hechos_turno),
+            "observaciones_analizadas": deepcopy(observaciones_analizadas),
             "resultado": deepcopy(resultado),
         })
         return resultado

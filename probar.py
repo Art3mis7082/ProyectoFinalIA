@@ -22,6 +22,17 @@ from pruebas.matriz_informacion import (
     HECHOS_DERIVADOS,
     OBSERVACIONES_HOY,
 )
+from pruebas.casos_normalizacion import (
+    casos_abreviaturas,
+    casos_decimales,
+    casos_estados,
+    casos_texto,
+)
+from pruebas.casos_negacion import (
+    casos_contradiccion,
+    casos_incertidumbre,
+    casos_negacion,
+)
 from normalizar import extraer_hechos
 
 
@@ -53,7 +64,7 @@ def validar_contrato_fase_0():
 
 
 def main(verbose=False):
-    """Ejecuta fases 0 y 1 y devuelve 0 únicamente si todo permanece aprobado."""
+    """Ejecuta fases 0, 1 y 2 y devuelve 0 únicamente si todo permanece aprobado."""
     ok = 0
     fallas = []
     contrato = validar_contrato_fase_0()
@@ -63,12 +74,35 @@ def main(verbose=False):
     pruebas_motor.extend(casos_encadenamiento())
     pruebas_motor.extend(casos_cf())
     pruebas_motor.extend(casos_validacion())
+    pruebas_normalizacion = []
+    pruebas_normalizacion.extend(casos_texto())
+    pruebas_normalizacion.extend(casos_decimales())
+    pruebas_normalizacion.extend(casos_abreviaturas())
+    pruebas_normalizacion.extend(casos_estados())
+    pruebas_negacion = []
+    pruebas_negacion.extend(casos_negacion())
+    pruebas_negacion.extend(casos_incertidumbre())
+    pruebas_negacion.extend(casos_contradiccion())
     motor_ok = 0
     for nombre, obtenido, esperado in pruebas_motor:
         bien = obtenido == esperado
         motor_ok += bien
         if not bien:
             fallas.append((f"Motor: {nombre}", f"esperado={esperado}", f"obtenido={obtenido}"))
+
+    normalizacion_ok = 0
+    for nombre, obtenido, esperado in pruebas_normalizacion:
+        bien = obtenido == esperado
+        normalizacion_ok += bien
+        if not bien:
+            fallas.append((f"Normalización: {nombre}", f"esperado={esperado}", f"obtenido={obtenido}"))
+
+    negacion_ok = 0
+    for nombre, obtenido, esperado in pruebas_negacion:
+        bien = obtenido == esperado
+        negacion_ok += bien
+        if not bien:
+            fallas.append((f"Negación: {nombre}", f"esperado={esperado}", f"obtenido={obtenido}"))
 
     for nombre, entrada, obs, esperado, espera_aviso in CASOS:
         res = diagnosticar(entrada, obs)
@@ -90,13 +124,21 @@ def main(verbose=False):
 
     print(f"Casos aprobados: {ok}/{len(CASOS)} ({100 * ok // len(CASOS)}%)")
     print(f"Pruebas de motor: {motor_ok}/{len(pruebas_motor)}")
+    print(f"Pruebas de normalizacion fase 2: {normalizacion_ok}/{len(pruebas_normalizacion)}")
+    print(f"Pruebas de negacion fase 3: {negacion_ok}/{len(pruebas_negacion)}")
     print(f"Contratos de fase 0: {len(contrato)}")
     print(f"Ejemplos humanos correctos: {len(EJEMPLOS_CORRECTOS)}")
-    print(f"Limitaciones humanas documentadas: {len(CASOS_CONOCIDOS_INCOMPLETOS)}")
+    print(f"Limitaciones humanas pendientes: {len(CASOS_CONOCIDOS_INCOMPLETOS)}")
     if verbose:
         for f in fallas:
             print("  FALLA:", f)
-    return 0 if ok == len(CASOS) and motor_ok == len(pruebas_motor) and not contrato else 1
+    return 0 if (
+        ok == len(CASOS)
+        and motor_ok == len(pruebas_motor)
+        and normalizacion_ok == len(pruebas_normalizacion)
+        and negacion_ok == len(pruebas_negacion)
+        and not contrato
+    ) else 1
 
 
 if __name__ == "__main__":

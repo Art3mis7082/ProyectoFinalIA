@@ -113,6 +113,14 @@ Estas variantes deben producir el mismo dato estructurado: `v_ac = 127`.
 
 **No incluye:** extracción de entidades, manejo de negaciones, preguntas al usuario ni modificación de `base_conocimiento.json`.
 
+**Estado implementado:**
+
+- `normalizar_texto` conserva el texto original y devuelve variantes normalizadas.
+- `normalizar_decimal` convierte puntos y comas decimales a un formato determinista.
+- `expandir_abreviaturas` normaliza unidades habituales como `V`, `volt`, `volts`, `voltios`, `C` y `celsius`.
+- `normalizar_estado` reconoce estados sí/no, encendido/apagado y detección.
+- `pruebas/casos_normalizacion.py` contiene pruebas unitarias y variantes lingüísticas equivalentes.
+
 ### Fase 3 — Negación e incertidumbre
 
 **Objetivo:** evitar que una negación se interprete como un síntoma positivo.
@@ -153,6 +161,14 @@ contradictorio
 **Criterio de aceptación:** las frases negativas incluidas en las pruebas no deben activar reglas positivas asociadas con el síntoma negado.
 
 **No incluye:** extracción de todos los campos todavía ni integración conversacional.
+
+**Estado implementado:**
+
+- `analizar_observaciones` devuelve estado, polaridad, confianza y evidencia textual.
+- Se reconocen estados `confirmado`, `negado`, `dudoso` y `contradictorio`.
+- Las observaciones dudosas o contradictorias no crean hechos positivos.
+- Las negaciones negativas conocidas pueden crear un hecho negado (`valor = no`) sin activar reglas positivas.
+- `pruebas/casos_negacion.py` conserva casos positivos, negativos, dudosos y contradictorios.
 
 ### Fase 4 — Extracción de entidades humanas
 

@@ -8,7 +8,7 @@ import json
 import os
 from collections import defaultdict
 
-from normalizar import extraer_hechos
+from normalizar import analizar_observaciones, extraer_hechos
 
 RUTA_KB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "base_conocimiento.json")
 
@@ -302,6 +302,7 @@ def diagnosticar(entrada, texto_libre="", kb=None):
     if errores:
         return {"ok": False, "errores": errores}
 
+    observaciones_analizadas = analizar_observaciones(texto_libre)
     for hecho, valor in extraer_hechos(texto_libre).items():
         hechos.setdefault(hecho, valor)
     hechos_entrada = dict(hechos)
@@ -371,6 +372,7 @@ def diagnosticar(entrada, texto_libre="", kb=None):
         "sugerencias": sugerencias,
         "hechos_entrada": hechos_entrada,
         "hechos_derivados": {k: v for k, v in hechos.items() if k not in hechos_entrada},
+        "observaciones_analizadas": observaciones_analizadas,
         "traza": traza,
     }
 
@@ -381,6 +383,14 @@ def formatear_resultado(res):
         return "ENTRADA NO VÁLIDA:\n" + "\n".join(f"  - {e}" for e in res["errores"])
 
     lineas = []
+    if res.get("observaciones_analizadas"):
+        lineas.append("OBSERVACIONES ANALIZADAS:")
+        for hecho, dato in res["observaciones_analizadas"].items():
+            lineas.append(
+                f"  - {hecho}: {dato['estado']} "
+                f"(confianza {dato['confianza']:.2f}) | evidencia: \"{dato['evidencia']}\""
+            )
+        lineas.append("")
     if res.get("advertencias"):
         lineas.append("ADVERTENCIAS DE CONGRUENCIA:")
         for a in res["advertencias"]:

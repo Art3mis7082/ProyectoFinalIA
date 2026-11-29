@@ -16,17 +16,7 @@ EJEMPLOS_CORRECTOS = [
 ]
 
 CASOS_CONOCIDOS_INCOMPLETOS = [
-    # Deuda documentada de fase 0; no son casos aprobados ni deben ocultarse.
-    {
-        "texto": "no hubo chispazo",
-        "problema": "Falta manejo de negacion.",
-        "resultado_actual": "Detecta chispazo positivo.",
-    },
-    {
-        "texto": "no me sale pantalla azul",
-        "problema": "Falta manejo de negacion.",
-        "resultado_actual": "Detecta pantalla azul positiva.",
-    },
+    # Deuda documentada pendiente de fases posteriores.
     {
         "texto": "medí 95 volts y los ventiladores sí giran",
         "problema": "No extrae mediciones ni variaciones humanas.",
