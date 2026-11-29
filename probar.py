@@ -28,6 +28,11 @@ from pruebas.casos_normalizacion import (
     casos_estados,
     casos_texto,
 )
+from pruebas.casos_negacion import (
+    casos_contradiccion,
+    casos_incertidumbre,
+    casos_negacion,
+)
 from normalizar import extraer_hechos
 
 
@@ -74,6 +79,10 @@ def main(verbose=False):
     pruebas_normalizacion.extend(casos_decimales())
     pruebas_normalizacion.extend(casos_abreviaturas())
     pruebas_normalizacion.extend(casos_estados())
+    pruebas_negacion = []
+    pruebas_negacion.extend(casos_negacion())
+    pruebas_negacion.extend(casos_incertidumbre())
+    pruebas_negacion.extend(casos_contradiccion())
     motor_ok = 0
     for nombre, obtenido, esperado in pruebas_motor:
         bien = obtenido == esperado
@@ -87,6 +96,13 @@ def main(verbose=False):
         normalizacion_ok += bien
         if not bien:
             fallas.append((f"Normalización: {nombre}", f"esperado={esperado}", f"obtenido={obtenido}"))
+
+    negacion_ok = 0
+    for nombre, obtenido, esperado in pruebas_negacion:
+        bien = obtenido == esperado
+        negacion_ok += bien
+        if not bien:
+            fallas.append((f"Negación: {nombre}", f"esperado={esperado}", f"obtenido={obtenido}"))
 
     for nombre, entrada, obs, esperado, espera_aviso in CASOS:
         res = diagnosticar(entrada, obs)
@@ -109,9 +125,10 @@ def main(verbose=False):
     print(f"Casos aprobados: {ok}/{len(CASOS)} ({100 * ok // len(CASOS)}%)")
     print(f"Pruebas de motor: {motor_ok}/{len(pruebas_motor)}")
     print(f"Pruebas de normalizacion fase 2: {normalizacion_ok}/{len(pruebas_normalizacion)}")
+    print(f"Pruebas de negacion fase 3: {negacion_ok}/{len(pruebas_negacion)}")
     print(f"Contratos de fase 0: {len(contrato)}")
     print(f"Ejemplos humanos correctos: {len(EJEMPLOS_CORRECTOS)}")
-    print(f"Limitaciones humanas documentadas: {len(CASOS_CONOCIDOS_INCOMPLETOS)}")
+    print(f"Limitaciones humanas pendientes: {len(CASOS_CONOCIDOS_INCOMPLETOS)}")
     if verbose:
         for f in fallas:
             print("  FALLA:", f)
@@ -119,6 +136,7 @@ def main(verbose=False):
         ok == len(CASOS)
         and motor_ok == len(pruebas_motor)
         and normalizacion_ok == len(pruebas_normalizacion)
+        and negacion_ok == len(pruebas_negacion)
         and not contrato
     ) else 1
 

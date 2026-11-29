@@ -1,8 +1,8 @@
 """Capa de normalización humana separada de la extracción de hechos.
 
-Esta fase conserva el texto original y genera representaciones deterministas
+Esta capa conserva el texto original y genera representaciones deterministas
 para mayúsculas, acentos, decimales, unidades y estados equivalentes.
-No interpreta negaciones ni convierte frases completas en entidades estructuradas.
+La fase 3 añade alcance de negación e incertidumbre sin extraer entidades completas.
 """
 import re
 import unicodedata
@@ -54,7 +54,31 @@ PATRONES_OBSERVACIONES = {
     "pantalla_azul": ["PANTALLA AZUL", "BSOD", "PANTALLAZO AZUL"],
     "ram_instalada": ["TIENE RAM", "TIENE TODAS LAS RAMS", "RAM INSTALADA", "MEMORIA INSTALADA"],
     "pila_bios_ok": ["PILA DE LA BIOS", "PILA NUEVA", "BATERIA CMOS OK"],
+    "continuidad_cable_red": ["CONTINUIDAD", "CONTINUIDAD DEL CABLE", "CONTINUIDAD EN EL CABLE"],
 }
+
+ESTADOS_OBSERVACION = (
+    "confirmado",
+    "negado",
+    "desconocido",
+    "dudoso",
+    "contradictorio",
+)
+
+NEGACIONES_EXPLICITAS = (
+    "NO", "NUNCA", "SIN", "NINGUN", "NINGUNA", "NI SIQUIERA",
+)
+
+NEGACIONES_IMPLICITAS = (
+    "NO HUBO", "NO HAY", "NO SE VE", "NO ME SALE", "NO ARRANCA",
+    "NO PRENDE", "NO ENCIENDE", "NO GIRA", "NO RESPONDE",
+    "DESCARTADO", "DESCARTADA", "AUSENTE",
+)
+
+INCERTIDUMBRES = (
+    "CREO", "PARECE", "TAL VEZ", "QUIZA", "QUIZAS", "POSIBLEMENTE",
+    "PROBABLEMENTE", "NO ESTOY SEGURO", "NO SE SI", "PODRIA",
+)
 
 
 def _texto_base(texto):
@@ -131,12 +155,94 @@ def normalizar_estado(texto):
 
 
 def extraer_hechos(texto):
-    """Busca síntomas clave en observaciones mediante coincidencia determinista."""
+    """Busca hechos confirmados o negados conocidos en las observaciones."""
+    observaciones = analizar_observaciones(texto)
+    encontrados = {}
+    for hecho, dato in observaciones.items():
+        if dato["estado"] == "confirmado":
+            encontrados[hecho] = "si"
+        elif dato["estado"] == "negado":
+            encontrados[hecho] = "no"
+    return encontrados
+
+
+def _fragmentos_evidencia(texto_normalizado):
+    """Separa el texto en fragmentos pequeños sin cambiar el texto original."""
+    fragmentado = re.split(r"[,;.?!]+|\b(?:PERO|Y|ADEMAS|TAMBIEN)\b", texto_normalizado)
+    return [fragmento.strip() for fragmento in fragmentado if fragmento.strip()]
+
+
+def _coincide_variante(fragmento, variante):
+    variante = variante.strip()
+    if not variante:
+        return False
+    return re.search(r"(^| )" + re.escape(variante) + r"( |$)", f" {fragmento} ") is not None
+
+
+def _estado_fragmento(fragmento):
+    """Clasifica uno o varios fragmentos con alcance local a una coincidencia."""
+    tiene_incertidumbre = any(
+        re.search(r"(^| )" + re.escape(marca) + r"( |$)", f" {fragmento} ")
+        for marca in INCERTIDUMBRES
+    )
+    if tiene_incertidumbre:
+        return "dudoso"
+
+    tiene_negacion = any(
+        re.search(r"(^| )" + re.escape(marca) + r"( |$)", f" {fragmento} ")
+        for marca in NEGACIONES_EXPLICITAS + NEGACIONES_IMPLICITAS
+    )
+    if tiene_negacion:
+        return "negado"
+
+    return "confirmado"
+
+
+def analizar_observaciones(texto):
+    """Asocia cada síntoma conocido con estado, evidencia y confianza.
+
+    Los hechos dudosos o contradictorios no se aceptan como hechos positivos.
+    Esta función no extrae mediciones ni nuevos campos del texto.
+    """
     if not texto or not texto.strip():
         return {}
-    limpio = f" {normalizar_entrada(texto)} "
-    encontrados = {}
+
+    limpio = normalizar_entrada(texto)
+    fragmentos = _fragmentos_evidencia(limpio)
+    resultado = {}
+
     for hecho, variantes in PATRONES_OBSERVACIONES.items():
-        if any(f" {v} " in limpio for v in variantes):
-            encontrados[hecho] = "si"
-    return encontrados
+        coincidencias = []
+        for fragmento in fragmentos:
+            if any(_coincide_variante(fragmento, variante) for variante in variantes):
+                coincidencias.append((fragmento, _estado_fragmento(fragmento)))
+
+        if not coincidencias:
+            continue
+
+        estados = {estado for _, estado in coincidencias}
+        if len(estados) > 1:
+            estado = "contradictorio"
+            confianza = 0.0
+        elif "dudoso" in estados:
+            estado = "dudoso"
+            confianza = 0.35
+        elif "negado" in estados:
+            estado = "negado"
+            confianza = 0.9
+        else:
+            estado = "confirmado"
+            confianza = 0.95
+
+        evidencias = [fragmento for fragmento, _ in coincidencias]
+        resultado[hecho] = {
+            "estado": estado,
+            "polaridad": "negativa" if estado == "negado" else (
+                "positiva" if estado == "confirmado" else "indeterminada"
+            ),
+            "confianza": confianza,
+            "evidencia": evidencias[0],
+            "evidencias": evidencias,
+        }
+
+    return resultado

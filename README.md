@@ -162,6 +162,14 @@ contradictorio
 
 **No incluye:** extracción de todos los campos todavía ni integración conversacional.
 
+**Estado implementado:**
+
+- `analizar_observaciones` devuelve estado, polaridad, confianza y evidencia textual.
+- Se reconocen estados `confirmado`, `negado`, `dudoso` y `contradictorio`.
+- Las observaciones dudosas o contradictorias no crean hechos positivos.
+- Las negaciones negativas conocidas pueden crear un hecho negado (`valor = no`) sin activar reglas positivas.
+- `pruebas/casos_negacion.py` conserva casos positivos, negativos, dudosos y contradictorios.
+
 ### Fase 4 — Extracción de entidades humanas
 
 **Objetivo:** convertir una descripción completa en hechos compatibles con `validar_entrada` y el motor SI-ENTONCES.
