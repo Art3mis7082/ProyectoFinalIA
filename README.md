@@ -1,8 +1,8 @@
 # Sistema Experto de Diagnóstico de Fallas en Hardware
 
-**Institución:** Universidad Nacional Autónoma de México (UNAM) — Facultad de Ingeniería  
-**Asignatura:** Inteligencia Artificial — Proyecto Final  
-**Profesor:** Dr. José Fidel Urquiza Yllescas  
+Universidad Nacional Autónoma de México (UNAM) — Facultad de Ingeniería  
+Inteligencia Artificial — Proyecto Final  
+Dr. José Fidel Urquiza Yllescas  
 
 ## 1. Descripción del proyecto
 
@@ -83,7 +83,6 @@ conocimiento ni modificar reglas existentes antes de completar las fases 2 a 4.
 
 **Objetivo:** convertir lenguaje cotidiano en texto estándar que pueda analizarse de forma determinista.
 
-**Responsabilidades del código:**
 
 - Ampliar `normalizar.py`.
 - Convertir mayúsculas, minúsculas y acentos de forma controlada.
@@ -151,12 +150,7 @@ contradictorio
 - `"creo que gira"` produce un estado dudoso.
 - `"tal vez no haya video"` no debe utilizarse como un hecho positivo definitivo.
 
-**Entregables:**
 
-- Representación estructurada de cada hecho observado.
-- Reglas de negación y alcance documentadas.
-- Pruebas positivas, negativas y dudosas.
-- Explicación visible de por qué se acepta o rechaza una observación.
 
 **Criterio de aceptación:** las frases negativas incluidas en las pruebas no deben activar reglas positivas asociadas con el síntoma negado.
 
@@ -174,7 +168,6 @@ contradictorio
 
 **Objetivo:** convertir una descripción completa en hechos compatibles con `validar_entrada` y el motor SI-ENTONCES.
 
-**Responsabilidades del código:**
 
 - Crear una capa independiente de análisis de texto, por ejemplo `extractor_humano.py`.
 - Extraer mediciones numéricas con unidad.
@@ -200,151 +193,81 @@ Debe producir:
 }
 ```
 
-**Entregables:**
+Guía de instalación y ejecución para el sistema experto de diagnóstico de fallas de hardware.
+Esta guía está hecha para que cualquier persona pueda descargar, instalar, configurar y ejecutar el programa sin fallas.
+Notas importantes: 
+•	Este programa no requiere dependencias externas o complementos ya que todo usa el estándar de Python.
+•	Se recomienda mínimo Python 3.8+ y la versión nativa es Python 3.14 (versión en la que se desarrolló y probó).
+Requisitos del sistema
+•	RAM: 1 GB libre
+•	Disco duro con al menos 1 GB de espacio (esto si se requiere instalar Python y Visual Studio Code).
+Parte de instalación en Windows 10/11
+Revisión de versión de Python.
+1.- Presionar la tecla Windows.
+2.- Escribir CMD y presionar Enter.
+3.- Ejecutar el siguiente comando:
+	python --version
+4.- Si no encuentra instalado Python o una versión anterior puede:
+•	Instalar la versión recomendada
+•	Tratar de usar una versión anterior
+Si se encuentra la versión recomendada o tratar de usar una versión anterior pasar al paso 5.
+4.1.- Instalar Python en Windows.
+Abrir el navegador y entrar a la página: https://www.python.org/downloads/windows/
+4.2.- Elegir la versión de Python 3.14.10 (lanzada el 25 de octubre de 2026).
+4.3.- Seleccionar el “Python install manager 26.4” y seleccionar “download installer (MSIx)”.
+4.4.- Abrir descargas o la ruta designada de descargas y hacer doble clic en: “python-manager-26.4.msix”.
+4.5.- Seleccionar instalar Python.
+4.6.- Seleccionar casillas “Use admin privileges when installing py.exe” y “Add python.exe to PATH” (esto en caso de usar el archivo “.exe”.
+4.7.- Aceptar el control de cuentas de usuario si aparece.
+4.8.- Una vez que aparezca el botón de instalación finalizada cerrar todas las ventanas (incluido el CMD).
+5.- Abrir el navegador y pegar el siguiente enlace en la barra de búsqueda: https://github.com/or-fer/ProyectoFinalIA
+6.- En la página de GitHub seleccionar el botón verde del centro-derecha que dice “code” y “download ZIP”.
+7.- Ir a la carpeta de descargas o la ruta de descargas y seleccionar con clic derecho la opción de descomprimir (seleccionar la ruta de descomprimir deseada o en la propia carpeta donde se encuentra el archivo).
+8.- Revisar si se tiene instalado Visual Studio Code; si ya está instalado junto con la extensión de Python, pasar al paso 9. 
+8.1.- Instalar Visual Studio Code en Windows. 
+Abrir el navegador y entrar a la página: https://code.visualstudio.com/ 
+8.2.- Seleccionar el botón azul “Download for Windows”. 
+8.3.- Abrir descargas o la ruta designada de descargas y hacer doble clic en el instalador descargado (“VSCodeUserSetup-x64-...exe”).
+8.4.- Aceptar el acuerdo de licencia y hacer clic en “Siguiente”. 
+8.5.- Seleccionar las casillas “Agregar la acción 'Abrir con Code' al menú contextual de archivo de Windows Explorer”, “Agregar la acción 'Abrir con Code' al menú contextual de directorio de Windows Explorer” y “Agregar a PATH”, luego seleccionar “Siguiente” e “Instalar”. 
+8.6.- Al finalizar la instalación, abrir Visual Studio Code, ir a la pestaña de Extensiones (Ctrl + Shift + X), buscar “Python” (de Microsoft) y hacer clic en “Install”. 
+8.7.- Una vez finalizada la instalación de la extensión, cerrar Visual Studio Code.
+9.- Abrir la carpeta “ProyectoFinalIA-main”, seleccionar con clic derecho el archivo “app.py”, “Abrir con” y seleccionar Visual Studio Code (En este punto puedes usar el IDE que más se te acomode ya que al no tener dependencias externas puede funcionar en diferentes entornos para Python).
+10.- Hacer clic en la casilla en forma de play en la parte superior derecha “Run Python File”
+11.- Al abrir el menú, seleccionar la falla o escribir la falla.
+12.- Seguir con el menú del programa.
+Parte de instalación en Linux (Ubuntu) 
+Revisión de versión de Python. 
+1.- Presionar la tecla Super (tecla Windows) o el atajo Ctrl + Alt + T. 
+2.- Escribir Terminal y presionar Enter. 
+3.- Ejecutar los siguientes comandos: 
+python3 --version
+python3 -m tkinter 
+4.- Si no se encuentra instalado Python, marca error con Tkinter o se tiene una versión anterior puede: 
+•	Instalar la versión recomendada (Python 3.14 y Tkinter) 
+•	Tratar de usar la versión anterior que ya trae Ubuntu (instalando solo Tkinter) 
+Si se encuentra la versión recomendada (y abrió la ventana de prueba de Tkinter) o se va a usar una versión anterior funcional, pasar al paso 5. 
+4.0.- Instalar Python en Ubuntu. 
+4.1.- En la misma Terminal, actualizar la lista de paquetes ejecutando: sudo apt update 
+4.2.- Ingresar la contraseña de usuario de Ubuntu (no se muestran caracteres al escribir) y presionar Enter. 
+4.3.- Instalar el paquete necesario para agregar repositorios externos: sudo apt install -y software-properties-common 
+4.4.- Agregar el repositorio oficial de versiones recientes de Python (deadsnakes) y presionar Enter cuando pida confirmar: sudo add-apt-repository ppa:deadsnakes/ppa 
+4.5.- Actualizar nuevamente la lista de paquetes: sudo apt update 
+4.6.- Instalar Python 3.14 junto con la librería gráfica Tkinter (obligatoria en Ubuntu para que abra la ventana del programa): sudo apt install -y python3.14 python3.14-tk (Si en su lugar decides usar la versión de Python que ya trae Ubuntu por defecto, ejecuta únicamente: sudo apt install -y python3 python3-tk).
+4.7.- Comprobar que quedó instalado correctamente ejecutando: 
+python3.14 --version
+Si se usó la versión de Python por defecto de Ubuntu usar:
+	python3 --version
+4.8.- Una vez confirmada la versión instalada, cerrar la Terminal. 
+5.- Abrir el navegador y pegar el siguiente link en la barra de búsqueda: https://github.com/or-fer/ProyectoFinalIA 
+6.- En la página de GitHub seleccionar el botón verde del centro-derecha que dice “Code” y “Download ZIP”. 
+7.- Ir a la carpeta de Descargas o la ruta designada de descargas y hacer clic derecho sobre el archivo “ProyectoFinalIA-main.zip” para seleccionar la opción “Extraer aquí” o “Extraer en...” (seleccionar la ruta deseada o en la propia carpeta donde se encuentra el archivo). 
+8.- Si ya se tiene instalado un IDE (como Visual Studio Code), puede pasar al paso 9. En caso contrario, para instalar Visual Studio Code, abra la Terminal y ejecute: 
+sudo snap install --classic code 
+(También puede descargarlo desde https://code.visualstudio.com/ eligiendo el paquete .deb e instalarlo con doble clic). 
+8.1.- Abrir Visual Studio Code, ir a la pestaña de Extensiones (icono de los cuatro cuadritos a la izquierda o Ctrl + Shift + X), buscar “Python” (de Microsoft) e instalarla. 
+9.- Abrir Visual Studio Code, ir al menú “File”, luego a “Open Folder...” y seleccionar la carpeta “ProyectoFinalIA-main”. 
+10.- Abrir el archivo “app.py” y hacer clic en la casilla en forma de play en la parte superior derecha “Run Python File” (verificar en la esquina inferior derecha de VS Code que esté seleccionado Python 3.14). 
+11.- Al abrir el menú, seleccionar la falla o escribir la falla. 
+12.- Seguir con el menú del programa.
 
-- Extracción de entidades separada del normalizador.
-- Tabla de patrones, sinónimos y formatos numéricos.
-- Función que compare datos del formulario con datos extraídos.
-- Resultado con campo, valor, polaridad, evidencia y confianza.
-- Pruebas de texto combinado, unidades y contradicciones.
-
-**Criterio de aceptación:** una descripción humana debe poder convertir mediciones y síntomas conocidos en hechos válidos sin enviar texto directamente al motor como un dato desconocido.
-
-**No incluye:** diálogo persistente ni modificación de las reglas de diagnóstico.
-
-### Fase 5 — Diálogo dirigido por datos faltantes
-
-**Objetivo:** permitir que el sistema solicite la información con mayor utilidad cuando los datos sean incompletos.
-
-**Responsabilidades del código:**
-
-- Mantener el estado de una conversación en memoria.
-- Consolidar respuestas nuevas sin perder datos anteriores.
-- Identificar datos faltantes que puedan cambiar diagnósticos.
-- Formular una pregunta a la vez.
-- Permitir respuestas afirmativas, negativas, numéricas y `"no sé"`.
-- Asociar cada respuesta con el campo que completa.
-- Añadir una confirmación antes de usar datos dudosos.
-
-**Prioridad sugerida de preguntas:**
-
-1. ¿El equipo enciende?
-2. ¿Giran los ventiladores?
-3. ¿Hay video?
-4. ¿Qué patrón de pitidos se escucha?
-5. ¿Cuál es el voltaje de la toma AC?
-6. ¿Cómo están los rieles medidos?
-
-**Entregables:**
-
-- Modelo simple de estado conversacional.
-- Lista priorizada de datos faltantes.
-- Formato de pregunta, respuesta y hecho confirmado.
-- Interfaz que pueda mostrar datos detectados antes del diagnóstico.
-- Pruebas de preguntas, respuestas parciales y reinicio.
-
-**Criterio de aceptación:** ante datos insuficientes, el sistema debe solicitar primero un dato útil y conservar los datos anteriores al recibir una respuesta.
-
-**No incluye:** reconocimiento mediante una red neuronal ni envío de datos sensibles a servicios externos.
-
-### Fase 6 — Calibración de factores de certeza
-
-**Objetivo:** hacer que los factores de certeza sean coherentes, trazables y respaldados por casos conocidos.
-
-**Responsabilidades del código:**
-
-- Revisar las contribuciones de cada regla sin alterar arbitrariamente diagnósticos.
-- Mantener la fórmula `CF = CF1 + CF2(1 - CF1)` para evidencia independiente.
-- Registrar todas las reglas que participan en un diagnóstico.
-- Distinguir evidencia fuerte, evidencia débil y contradicción.
-- Evitar reducir toda confianza globalmente por cualquier advertencia menor.
-- Documentar qué porcentaje proviene de una regla y cuál proviene de combinación.
-- No presentar porcentajes como probabilidad estadística si no existe base empírica.
-
-**Entregables:**
-
-- Tabla de reglas con CF, evidencias y motivo de calibración.
-- Casos extremos de combinación.
-- Pruebas para valores límite.
-- Explicación visible de la composición del CF.
-- Declaración sobre el significado académico de los porcentajes.
-
-**Criterio de aceptación:** dos combinaciones independientes deben producir exactamente el mismo CF esperado y la traza debe mostrar las dos reglas originales.
-
-**No incluye:** inventar datos estadísticos ni sustituir CF por una red neuronal.
-
-### Fase 7 — Robustecimiento de la base de conocimiento
-
-**Objetivo:** ampliar y depurar las reglas de diagnóstico sin perder explicabilidad.
-
-**Responsabilidades del contenido técnico:**
-
-- Revisar `base_conocimiento.json` contra los casos aprobados.
-- Separar hechos observables de hechos derivados.
-- Eliminar reglas duplicadas o contradictorias.
-- Revisar reglas que dependen de un solo síntoma débil.
-- Relacionar cada regla nueva con al menos un caso de prueba.
-- Documentar cada diagnóstico, acción y advertencia de seguridad.
-- Mantener IDs únicos y condiciones compatibles con `validar_kb`.
-
-**Entregables:**
-
-- JSON validado automáticamente antes de cargar.
-- Tabla de reglas antes y después de revisiones.
-- Casos de límite asociados a cada cambio.
-- Diagnósticos alternativos bien justificados.
-- Documento de reglas ambiguas y decisiones pendientes.
-
-**Criterio de aceptación:** ninguna regla puede agregarse sin una prueba que falle si la regla desaparece y sin documentación de su condición y CF.
-
-**No incluye:** aprendizaje automático que genere reglas no auditables.
-
-### Fase 8 — Pruebas rigurosas y evaluación final
-
-**Objetivo:** demostrar que el motor conserva el comportamiento histórico y mejora sin introducir falsos positivos graves.
-
-**Capas de prueba:**
-
-1. Normalización y sinónimos.
-2. Negación e incertidumbre.
-3. Extracción de entidades.
-4. Operadores y encadenamiento.
-5. Punto fijo y ejecución única.
-6. Combinación de CF.
-7. Contradicciones físicas.
-8. Datos incompletos.
-9. Conversaciones breves y reinicio.
-10. Interfaz gráfica y errores visibles.
-
-**Métricas sugeridas:**
-
-- Casos históricos aprobados.
-- Exactitud del diagnóstico principal.
-- Exhaustividad de síntomas reconocidos.
-- Tasa de negaciones interpretadas correctamente.
-- Tasa de falsas alarmas.
-- Casos indeterminados.
-- Contradicciones detectadas.
-- Tiempo de respuesta.
-- Cobertura de casos por regla.
-
-**Entregables:**
-
-- Batería organizada por capas.
-- Reporte de aprobados y fallidos.
-- Capturas de la interfaz con escenarios representativos.
-- Registro de defectos conocidos.
-- Comparación entre versión inicial y versión final.
-- Confirmación de que no quedan archivos temporales ni rutas locales absolutas innecesarias.
-
-**Criterio de aceptación:** la batería completa debe pasar en al menos dos equipos y reproducir el resultado sin dependencias externas no documentadas.
-
-## Distribución sugerida del trabajo
-
-- **Integrantes 1 y 2:** fases 2 y 4, normalización y extracción determinista.
-- **Integrante 3:** fase 3 y definición formal de negación e incertidumbre.
-- **Integrante 4:** fases 6 y 7, revisión crítica de CF y base de conocimiento.
-- **Integrante 5:** fase 5 y pruebas de interacción en `app.py`.
-- **Todo el equipo:** fase 8 y revisión cruzada de casos, resultados y capturas.
-
-Cada integrante debe documentar las decisiones tomadas y añadir casos de prueba que demuestren el comportamiento que implementó.
