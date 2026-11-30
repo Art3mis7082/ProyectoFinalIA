@@ -1,6 +1,8 @@
 # Sistema Experto de Diagnóstico de Fallas en Hardware
 
-Proyecto final de Inteligencia Artificial Facultad de Ingeniería, UNAM 
+Universidad Nacional Autónoma de México (UNAM) — Facultad de Ingeniería  
+Inteligencia Artificial — Proyecto Final  
+Dr. José Fidel Urquiza Yllescas  
 
 Profesor: Dr. José Fidel Urquiza Yllescas
 
